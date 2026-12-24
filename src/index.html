@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkback</title>
+<meta name="claude:search" content="Inkback makes paper trackers that a camera can read. A person designs a one-page habit, symptom or medicine tracker, prints it as a PDF, fills it in with any pen, then photographs it to get charts, a CSV and a one-page summary. Pink exam-form styling with black registration ticks and a sheet you can scribble on. Also: printable habit tracker, symptom diary, bubble sheet scanner, OMR.">
+<meta name="description" content="Paper trackers that turn into data. Design a sheet, print it, fill it in with any pen, photograph it. No account, and the photo never leaves your device.">
+<!--HEAD-->
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Inkback, home"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" fill="#fff" stroke="#e5668f" stroke-width="2.4"/><path d="M8 9.5 20 8 8.500 12.500 20 12 8.500 16.500 19.500 16 9 20.200 19 19.500" fill="none" stroke="#1d3a9e" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></svg>Inkback</a>
+  <nav aria-label="Main">
+    <a href="#make">Make a sheet</a><a href="#read">Read a photo</a><a href="#data">Your data</a>
+  </nav><!--HOST-->
+</header>
+
+<main>
+<section id="view-home" data-view>
+  <div class="field hero">
+    <div class="wrap herogrid">
+      <div class="lede">
+        <h1>Fill it in with a pen. Get it back as a chart.</h1>
+        <p>Inkback makes one-page trackers for symptoms, medicines and habits. Print one, stick it up, mark it with any pen. When you want the numbers, take a photo.</p>
+        <p class="go"><a class="btn dark" href="#make">Make your own sheet</a><a class="btn line" href="#read">Read a photo</a></p>
+        <p class="small">Free. No account. The photo never leaves your device.</p>
+      </div>
+      <div class="demo">
+        <p class="cue" id="demo-cue">This sheet is live. Tap a box or scribble on it, then photograph it.</p>
+        <div class="stage" id="demo-stage">
+          <div class="paper" id="demo-paper"><div id="demo-sheet"></div><canvas id="demo-ink" aria-label="A sample sheet you can mark with a pointer. The button Fill in the rest does it for you."></canvas></div>
+          <canvas id="demo-photo" class="photo" hidden role="img" aria-label="The simulated photo, with the marks the reader found circled"></canvas>
+        </div>
+        <div class="bar" id="demo-bar">
+          <button class="btn pen" id="demo-shoot">Photograph it</button>
+          <button class="btn line" id="demo-fill">Fill in the rest</button>
+          <button class="btn line" id="demo-undo">Undo</button>
+          <button class="btn pen" id="demo-back" hidden>Back to the sheet</button>
+          <span class="small" id="demo-status" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap" id="demo-result" hidden></div>
+    <div class="ticks" aria-hidden="true"></div>
+  </div>
+
+  <div class="wrap band">
+    <h2>Start from one of these, then change every word</h2>
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <div class="field penfield">
+    <div class="wrap band">
+      <h2>Your diary is nobody else’s business</h2>
+      <div class="three">
+        <div><h3>Read where you are</h3><p>The code that reads your photo runs in this page. There is no server to send it to, so it also works with the wifi off once the page has loaded.</p></div>
+        <div><h3>The sheet explains itself</h3><p>Its square code holds the layout: names, dates and rows. Design on a laptop, photograph with a phone, and nothing has to sync. Anyone holding the paper can read it too.</p></div>
+        <div><h3>Yours to take away</h3><p>Export a spreadsheet file, a one-page PDF or a full backup whenever you like. Paper keeps working even if Inkback doesn’t.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap band limits">
+    <h2>What it is bad at</h2>
+    <div class="two">
+      <ul>
+        <li><b>Reading handwriting.</b> It doesn’t try. Whatever you write in the notes box is kept as a picture beside the charts.</li>
+        <li><b>Reminding you.</b> It is a piece of paper. Put it where the thing happens: by the kettle, by the bed, on the fridge.</li>
+        <li><b>Hidden corners.</b> All four black squares must be in the photo. A thumb over one will stop it.</li>
+      </ul>
+      <ul>
+        <li><b>Certainty.</b> When a mark is faint or a day has two answers, it asks you. You see the whole page before anything is saved.</li>
+        <li><b>Diagnosis.</b> It can say that pain was higher after bad nights. It can’t say why. Take the page to someone who can.</li>
+        <li><b>Syncing.</b> Saved sheets live in one browser. Move them with a backup file.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap band faq">
+    <h2>Questions</h2>
+    <details><summary>Does it need a color printer?</summary><p>No. The form lines are pale on purpose, so grey works just as well. Any size is fine too: “fit to page” won’t confuse it.</p></details>
+    <details><summary>What should I write with?</summary><p>Any pen in any dark color, or a pencil. Fill the box, tick it or cross it. Very pale highlighter is the one to avoid.</p></details>
+    <details><summary>I made a mistake on the paper. Now what?</summary><p>Mark the right box as well and carry on. Inkback will notice two answers on that day and ask which you meant.</p></details>
+    <details><summary>Can I photograph it halfway through the month?</summary><p>Yes, as often as you like. A later photo of the same sheet updates it. Empty days are treated as “not recorded”, not as zero.</p></details>
+    <details><summary>Does it use AI?</summary><p>No. It finds the black squares, straightens the page and measures how dark each box is, much as exam papers have been marked since the 1950s.</p></details>
+    <details><summary>How does it decide that two things go together?</summary><p>It compares each scale with everything else on the sheet, on the same day and the day after. It allows for the number of comparisons and for days resembling the day before. On made-up random diaries, about 1 in 17 still produced a pattern, so treat each one as something to look into.</p></details>
+  </div>
+</section>
+
+<section id="view-make" data-view hidden>
+  <div class="wrap make">
+    <div class="controls">
+      <h1>Make a sheet</h1>
+      <div class="chips scroll" id="templates" role="group" aria-label="Start from"></div>
+      <label class="f">Title<input id="mk-title" maxlength="40" autocomplete="off"></label>
+      <div class="row">
+        <label class="f">Covers<select id="mk-span"><option value="month">One month</option><option value="28">4 weeks</option><option value="14">2 weeks</option></select></label>
+        <label class="f" id="mk-month-l">Month<select id="mk-month"></select></label>
+        <label class="f" id="mk-start-l" hidden>First day<input id="mk-start" type="date"></label>
+        <label class="f">Paper<select id="mk-paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+      </div>
+      <h2 class="sub">What to track</h2>
+      <div id="mk-items"></div>
+      <div class="bar add"><span>Add</span><button class="btn line" id="add-check">Yes or no</button><button class="btn line" id="add-scale">A scale</button><button class="btn line" id="add-multi">Several a day</button></div>
+      <p class="meter" id="mk-meter" role="status"></p>
+    </div>
+    <div class="preview">
+      <div class="paper" id="mk-preview"></div>
+      <div class="bar">
+        <button class="btn pen" id="mk-pdf">Download PDF</button>
+        <label class="inline">for <select id="mk-copies" aria-label="How many sheets"></select></label>
+        <button class="btn line" id="mk-share" hidden>Copy a link to this design</button>
+        <span class="small" id="mk-status" role="status"></span>
+      </div>
+      <p class="small">Print it landscape. When you like, photograph the whole page and open the photo under <a href="#read">Read a photo</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="view-read" data-view hidden>
+  <div class="wrap">
+    <div id="rd-start">
+      <h1>Read a photo</h1>
+      <div class="drop" id="rd-drop">
+        <p class="big">Drop a photo of your sheet here</p>
+        <p class="bar mid"><label class="btn pen" for="rd-file">Choose or take a photo</label><input id="rd-file" class="hide" type="file" accept="image/*" multiple><button class="btn line" id="rd-sample">Use a sample photo</button></p>
+        <p class="small">Lay it flat in even light and get all four black squares in the frame.</p>
+      </div>
+      <div id="rd-msg" role="status"></div>
+    </div>
+    <div id="rd-review" hidden></div>
+  </div>
+</section>
+
+<section id="view-data" data-view hidden><div class="wrap" id="data"></div></section>
+</main>
+
+<footer class="field"><div class="ticks up" aria-hidden="true"></div><div class="wrap foot"><p>Inkback. Paper first.<br><span class="small">Built with jsQR, qrcode-generator and Atkinson Hyperlegible Next.</span></p><nav aria-label="Footer"><a href="#make">Make a sheet</a><a href="#read">Read a photo</a><a href="#data">Your data</a></nav></div></footer>
+<div id="toast" role="status" hidden></div>
+<div id="tip" hidden></div>
+<script>/*JS*/</script>
+</body>
+</html>

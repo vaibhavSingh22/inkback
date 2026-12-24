@@ -1,0 +1,23 @@
+{
+  "name": "inkback",
+  "version": "1.0.0",
+  "description": "Paper trackers that turn into data: print a sheet, fill it in with any pen, photograph it.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test test/unit.test.mjs",
+    "test:browser": "node tools/build.mjs && node test/browser.mjs",
+    "bench": "node test/bench-all.mjs"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.28.2"
+  }
+}
